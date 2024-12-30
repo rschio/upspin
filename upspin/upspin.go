@@ -195,6 +195,15 @@ type BlockUnpacker interface {
 	// The cleartext slice remains valid until the next call to Unpack.
 	Unpack(ciphertext []byte) (cleartext []byte, err error)
 
+	// UnpackBlock takes the ciphertext and the block number, unpacks it
+	// into cleartext and if appropriate the result is verified as correct
+	// according to the block's Packdata.
+	//
+	// If len(cleartext) < len(ciphertext) UnpackBlock panics.
+	//
+	// UnpackBlock is not affected by NextBlock.
+	UnpackBlock(cleartext, ciphertext []byte, n int) error
+
 	// Close releases any resources associated with the unpacking
 	// operation.
 	Close() error

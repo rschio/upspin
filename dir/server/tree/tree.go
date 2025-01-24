@@ -820,7 +820,7 @@ func (t *Tree) recoverFromLog() error {
 }
 
 // OnEviction implements cache.EvictionNotifier.
-func (t *Tree) OnEviction(key interface{}) {
+func (t *Tree) OnEviction(key any) {
 	log.Debug.Printf("OnEviction: tree being evicted: %s", t.user.Name())
 	// We do not call t.Close here because we can't be sure the DirServer
 	// is done using us. But because this is likely our last chance to clean
@@ -844,7 +844,7 @@ func (t *Tree) String() string {
 	var buf bytes.Buffer
 	t.loadRoot()
 	fn := func(n *node, level int) error {
-		for i := 0; i < level; i++ {
+		for range level {
 			buf.WriteString("\t")
 		}
 		buf.WriteString(string(n.entry.Name))

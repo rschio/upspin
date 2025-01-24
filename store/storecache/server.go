@@ -110,7 +110,7 @@ func (s *server) Delete(ref upspin.Reference) error {
 func (s *server) Endpoint() upspin.Endpoint { return s.authority }
 func (s *server) Close()                    {}
 
-func logf(format string, args ...interface{}) operation {
+func logf(format string, args ...any) operation {
 	s := fmt.Sprintf(format, args...)
 	log.Debug.Print("store/storecache: " + s)
 	return operation(s)

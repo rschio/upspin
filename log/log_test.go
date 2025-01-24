@@ -98,24 +98,24 @@ type mockLogger struct {
 	fatalExpected bool
 }
 
-func (ml *mockLogger) Printf(format string, v ...interface{}) {
+func (ml *mockLogger) Printf(format string, v ...any) {
 	ml.logged += fmt.Sprintf(format, v...)
 }
 
-func (ml *mockLogger) Print(v ...interface{}) {
+func (ml *mockLogger) Print(v ...any) {
 	ml.logged += fmt.Sprint(v...)
 }
 
-func (ml *mockLogger) Println(v ...interface{}) {
+func (ml *mockLogger) Println(v ...any) {
 	ml.logged += fmt.Sprintln(v...)
 }
 
-func (ml *mockLogger) Fatal(v ...interface{}) {
+func (ml *mockLogger) Fatal(v ...any) {
 	ml.fatal = true
 	ml.Print(v...)
 }
 
-func (ml *mockLogger) Fatalf(format string, v ...interface{}) {
+func (ml *mockLogger) Fatalf(format string, v ...any) {
 	ml.fatal = true
 	ml.Printf(format, v...)
 }

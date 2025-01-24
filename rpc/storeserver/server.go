@@ -121,7 +121,7 @@ func (s *server) Delete(session rpc.Session, reqBytes []byte) (pb.Message, error
 	return &deleteResponse, nil
 }
 
-func (s *server) logf(sess rpc.Session, format string, args ...interface{}) operation {
+func (s *server) logf(sess rpc.Session, format string, args ...any) operation {
 	op := fmt.Sprintf("rpc/storeserver: %q: store.", sess.User())
 	op += fmt.Sprintf(format, args...)
 	log.Debug.Print(op)

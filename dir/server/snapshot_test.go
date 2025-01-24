@@ -273,7 +273,7 @@ func TestTriggerSnapshotWithPut(t *testing.T) {
 
 	// Poll looking for the extra entry.
 	var numEnts int
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		time.Sleep(10 * time.Millisecond)
 		ents, err := s.Glob(snapshotUser + "/*/*/*/*")
 		if err != nil {

@@ -66,7 +66,7 @@ func TestLog(t *testing.T) {
 		storage: &oneRefStorage{ds, logRef, []byte{}},
 	}
 
-	for _, line := range bytes.Split(origLog, []byte("\n")) {
+	for line := range bytes.SplitSeq(origLog, []byte("\n")) {
 		if bytes.HasPrefix(line, hashPrefix) {
 			continue
 		}

@@ -50,7 +50,6 @@ type cachedRef struct {
 // storeCache represents a cache for references. If, upon adding to the cache,
 // we find more than limit bytes in use, we will remove the oldest entry until below
 // the limit. It is possible to push past the limit; it is a soft limit.
-//
 type storeCache struct {
 	inUse int64 // Current bytes cached.
 	cfg   upspin.Config
@@ -76,10 +75,7 @@ func newCache(cfg upspin.Config, dir, wbDir string, maxBytes int64, writethrough
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return nil, nil, err
 	}
-	maxRefs := int(maxBytes / 128)
-	if maxRefs > 10000000 {
-		maxRefs = 10000000
-	}
+	maxRefs := min(int(maxBytes/128), 10000000)
 	c := &storeCache{cfg: cfg, dir: dir, wbDir: wbDir, limit: maxBytes, lru: cache.NewLRU(maxRefs)}
 	var blockFlusher func(upspin.Location)
 	if !writethrough {
@@ -390,7 +386,7 @@ func (c *storeCache) get(cfg upspin.Config, ref upspin.Reference, e upspin.Endpo
 	const serviceUnavailable = "503" // String representation of http.StatusServiceUnavailable.
 
 	// If we only see serviceUnavailable errors, retry in the hope we can live through them.
-	for tries := 0; tries < 3; tries++ {
+	for range 3 {
 		var fatal bool
 
 		// Loop over referred locations.
@@ -631,7 +627,7 @@ func (c *storeCache) enforceByteLimitByRemovingLeastRecentlyUsedFile() {
 }
 
 // OnEviction implements cache.OnEviction.
-func (cr *cachedRef) OnEviction(key interface{}) {
+func (cr *cachedRef) OnEviction(key any) {
 	file := key.(string)
 	cr.Lock()
 	defer cr.Unlock()

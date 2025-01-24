@@ -76,8 +76,8 @@ func Register(name string, fn StorageConstructor) error {
 func WithOptions(options string) DialOpts {
 	const op errors.Op = "cloud/storage.WithOptions"
 	return func(o *Opts) error {
-		pairs := strings.Split(options, ",")
-		for _, p := range pairs {
+		pairs := strings.SplitSeq(options, ",")
+		for p := range pairs {
 			kv := strings.SplitN(p, "=", 2)
 			if len(kv) != 2 {
 				return errors.E(op, errors.Invalid, errors.Errorf("error parsing option %s", kv))

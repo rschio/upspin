@@ -64,7 +64,7 @@ func Start(cfg upspin.Config) (usingCache bool) {
 	}()
 
 	// Wait for it. Give up and continue without if it doesn't start in a timely fashion.
-	for tries := 0; tries < 10; tries++ {
+	for range 10 {
 		time.Sleep(500 * time.Millisecond)
 		select {
 		case <-cacheErrorChan:

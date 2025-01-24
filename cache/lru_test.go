@@ -27,7 +27,7 @@ func TestLRU(t *testing.T) {
 		}
 	}
 
-	expectHit := func(k string, ev interface{}) {
+	expectHit := func(k string, ev any) {
 		v, ok := c.Get(k)
 		if !ok {
 			t.Fatalf("expected cache(%q)=%v; but missed", k, ev)
@@ -127,7 +127,7 @@ type testOnEviction struct {
 	keyDeleted string
 }
 
-func (t *testOnEviction) OnEviction(key interface{}) {
+func (t *testOnEviction) OnEviction(key any) {
 	t.keyDeleted = key.(string)
 }
 

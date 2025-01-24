@@ -4,7 +4,6 @@
 //
 
 //go:build !windows
-// +build !windows
 
 package main
 
@@ -731,7 +730,7 @@ func TestCleanup(t *testing.T) {
 	bufSize := int(maxBytes / 10)
 	buf := randomBytes(t, bufSize)
 
-	for i := 0; i < 20; i++ {
+	for i := range 20 {
 		fn := filepath.Join(testDir, strconv.Itoa(i))
 		wf := writeFile(t, fn, buf)
 		wf.Close()
@@ -764,13 +763,13 @@ func bytesUsed(t *testing.T, dir string) int64 {
 	return sum
 }
 
-func fatal(t *testing.T, args ...interface{}) {
+func fatal(t *testing.T, args ...any) {
 	t.Log(fmt.Sprintln(args...))
 	t.Log(string(rtdebug.Stack()))
 	t.FailNow()
 }
 
-func fatalf(t *testing.T, format string, args ...interface{}) {
+func fatalf(t *testing.T, format string, args ...any) {
 	t.Log(fmt.Sprintf(format, args...))
 	t.Log(string(rtdebug.Stack()))
 	t.FailNow()

@@ -9,20 +9,25 @@
 //
 // Each line of an Access file specifies a set of rights
 // and the users and/or groups to be granted those rights:
-// 	<right>[, <right>]: <user/group>[, <user/group>, ...]
+//
+//	<right>[, <right>]: <user/group>[, <user/group>, ...]
+//
 // Example:
+//
 //	Read,List: user@domain,com, friends
 //	Write: user@domain.com, joe@domain.com
 //	Delete: user@domain.com # This is a comment.
 //
 // Each line of a Group file specifies a user or group
 // to be included in the group:
-// 	<user/group>
-// Example:
-//	anne@domain.com # A user.
-// 	joe@domain.com
-// 	admins # A group defined in this user's tree.
 //
+//	<user/group>
+//
+// Example:
+//
+//	anne@domain.com # A user.
+//	joe@domain.com
+//	admins # A group defined in this user's tree.
 package access // import "upspin.io/access"
 
 import (
@@ -183,18 +188,18 @@ func Parse(pathName upspin.PathName, data []byte) (*Access, error) {
 		}
 
 		// A line is two non-empty comma-separated lists, separated by a colon.
-		colon := bytes.IndexByte(line, ':')
-		if colon < 0 {
+		before, after, ok := bytes.Cut(line, []byte{':'})
+		if !ok {
 			return nil, errors.E(op, pathName, errors.Invalid, errors.Errorf("no colon on line %d: %q", lineNum, line))
 		}
 
 		// Parse rights and users lists.
-		rightsText := bytes.TrimSpace(line[:colon]) // TrimSpace for good error messages below.
+		rightsText := bytes.TrimSpace(before) // TrimSpace for good error messages below.
 		rights = splitList(rights[:0], rightsText)
 		if rights == nil {
 			return nil, errors.E(op, pathName, errors.Invalid, errors.Errorf("invalid rights list on line %d: %q", lineNum, rightsText))
 		}
-		usersText := bytes.TrimSpace(line[colon+1:])
+		usersText := bytes.TrimSpace(after)
 		users = splitList(users[:0], usersText)
 		if users == nil {
 			return nil, errors.E(op, pathName, errors.Invalid, errors.Errorf("invalid users list on line %d: %q", lineNum, usersText))
@@ -205,7 +210,7 @@ func Parse(pathName upspin.PathName, data []byte) (*Access, error) {
 		for _, right := range rights {
 			switch r := which(right); r {
 			case AllRights:
-				for r := Right(0); r < numRights; r++ {
+				for r := range numRights {
 					all, err = a.addRight(r, parsed.User(), users)
 					if all != nil && r == Read {
 						a.worldReadable = true

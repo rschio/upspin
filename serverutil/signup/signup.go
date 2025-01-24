@@ -85,7 +85,7 @@ func NewHandler(baseURL string, fact upspin.Factotum, key upspin.KeyServer, mc *
 }
 
 func (m *handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	errorf := func(code int, format string, args ...interface{}) {
+	errorf := func(code int, format string, args ...any) {
 		s := fmt.Sprintf(format, args...)
 		http.Error(w, s, code)
 	}

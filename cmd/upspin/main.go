@@ -319,7 +319,7 @@ func (s *State) init() {
 	s.enableMetrics()
 }
 
-func (s *State) Printf(format string, args ...interface{}) {
+func (s *State) Printf(format string, args ...any) {
 	fmt.Fprintf(s.Stdout, format, args...)
 }
 

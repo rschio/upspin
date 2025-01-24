@@ -85,7 +85,7 @@ func TestYAML(t *testing.T) {
 	if !ok {
 		t.Fatalf("unmarshaled into %T, want string", v)
 	}
-	unmarshal := func(dst interface{}) error {
+	unmarshal := func(dst any) error {
 		d, ok := dst.(*string)
 		if !ok {
 			return fmt.Errorf("unmarshal passed %T, want *string", dst)

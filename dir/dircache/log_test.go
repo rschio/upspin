@@ -235,7 +235,7 @@ func TestLogGlob(t *testing.T) {
 
 	// Log the glob entry.
 	var entries []*upspin.DirEntry
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		de := mkDirEntry(fmt.Sprintf("u@foo.com/a/b/c/%d", i))
 		de.Sequence = int64(upspin.SeqBase + i)
 		entries = append(entries, de)

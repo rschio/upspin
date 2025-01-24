@@ -69,7 +69,7 @@ func TestAll(t *testing.T) {
 }
 
 func TestFullChannel(t *testing.T) {
-	for i := 0; i < SaveQueueLength+3; i++ {
+	for range SaveQueueLength + 3 {
 		New("MkDir").StartSpan("putBytes").End().Done()
 	}
 	// If we block, this test will never finish.

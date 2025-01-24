@@ -161,7 +161,7 @@ func putError(err error) *proto.KeyPutResponse {
 	return &proto.KeyPutResponse{Error: errors.MarshalError(err)}
 }
 
-func logf(sess rpc.Session, format string, args ...interface{}) operation {
+func logf(sess rpc.Session, format string, args ...any) operation {
 	op := "rpc/keyserver: "
 	if sess != nil {
 		op += fmt.Sprintf("%q: ", sess.User())

@@ -11,7 +11,7 @@ import (
 func TestParallelismOK(t *testing.T) {
 	max := 5
 	p := newParallelism(max)
-	for i := 0; i < max; i++ {
+	for i := range max {
 		if !p.ok() {
 			t.Errorf("added %d: p.ok=%v, want %v", i, p.ok(), true)
 		} else {

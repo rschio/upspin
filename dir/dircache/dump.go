@@ -6,7 +6,6 @@
 // constraints (one for each historical format) and then go install.
 
 //go:build ignore
-// +build ignore
 
 package dircache
 

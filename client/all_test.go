@@ -412,7 +412,7 @@ func TestFileSeek(t *testing.T) {
 	curOffset := int64(0)
 	for len(written) != Max {
 		// Cycle for each whence value.
-		for whence := 0; whence < 3; whence++ {
+		for whence := range 3 {
 			// Pick a random offset and length.
 			offset := rand.Intn(Max)
 			// Don't bother starting at a known location - speeds up the coverage.
@@ -492,7 +492,7 @@ func TestFileSeek(t *testing.T) {
 	curOffset = int64(0)
 	for len(read) != Max {
 		// Cycle for each whence value.
-		for whence := 0; whence < 3; whence++ {
+		for whence := range 3 {
 			// Pick a random offset and length.
 			offset := rand.Intn(Max)
 			// Don't bother starting at a known location - speeds up the coverage.
@@ -586,7 +586,7 @@ func TestFileZeroFill(t *testing.T) {
 	if n != N+1 {
 		t.Fatalf("read file: expected %d got %d", N+1, n)
 	}
-	for i := 0; i < N; i++ {
+	for i := range N {
 		if buf[i] != 0 {
 			t.Errorf("byte %d should be 0 is %#.2x", i, buf[i])
 		}

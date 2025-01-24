@@ -317,7 +317,7 @@ type lastLoad upspin.Time
 // OnEviction implements cache.EvictionNotifier. It is called when the remote
 // group cache is full or an item is forcefully evicted (by calling RemoveOldest
 // on the cache). In effect, this "forgets" the Group file if it was loaded.
-func (l lastLoad) OnEviction(key interface{}) {
+func (l lastLoad) OnEviction(key any) {
 	name, ok := key.(upspin.PathName)
 	if !ok {
 		log.Error.Printf("dir/server: key in remote group cache is not a pathname: %v", key)

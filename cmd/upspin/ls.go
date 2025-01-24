@@ -128,7 +128,7 @@ func (s *State) printLongDirEntries(de []*upspin.DirEntry) {
 			attrChar = '>'
 			redirect = " -> " + string(e.Link)
 		}
-		endpt := ""
+		var endpt strings.Builder
 		prevLoc := ""
 		for i := range e.Blocks {
 			loc := e.Blocks[i].Location.Endpoint.String()
@@ -137,9 +137,9 @@ func (s *State) printLongDirEntries(de []*upspin.DirEntry) {
 			}
 			prevLoc = loc
 			if i > 0 {
-				endpt += ","
+				endpt.WriteString(",")
 			}
-			endpt += loc
+			endpt.WriteString(loc)
 		}
 		packStr := "?"
 		packer := s.lookupPacker(e)
@@ -152,7 +152,7 @@ func (s *State) printLongDirEntries(de []*upspin.DirEntry) {
 			seqWidth, e.Sequence,
 			sizeWidth, s.sizeOf(e),
 			e.Time.Go().Local().Format("Mon Jan _2 15:04:05"),
-			endpt,
+			endpt.String(),
 			e.Name,
 			redirect)
 	}

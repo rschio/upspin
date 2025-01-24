@@ -27,11 +27,10 @@ Schema files must be in YAML format, of this general form:
 	domain: example.com
 	dir: /path/to/upbox/state
 
-
 The Users and Servers lists specify the users and servers to create within this
 schema.
 
-Users
+# Users
 
 Name specifies the user name of this user.
 It must be non-empty.
@@ -48,7 +47,7 @@ If empty, it defaults to "ee".
 
 Cache is a boolean that specifies whether to start a cacheserver for this user.
 
-Servers
+# Servers
 
 Name specifies a short name for this server. It must be non-empty.
 The names "keyserver", "storeserver", and "dirserver" represent useful
@@ -64,7 +63,7 @@ ImportPath specifies the import path for this server that is built before
 starting the server. If empty, the server Name is appended to the string
 "upspin.io/cmd/".
 
-Other top-level fields
+# Other top-level fields
 
 KeyServer specifies the KeyServer that each user in the cluster
 should use. If it is empty, then a Server named "keyserver" must
@@ -76,7 +75,7 @@ not include a domain component.
 Domain must be specified if any domain suffixes are omitted from
 User Names or if a Servers is specified with an empty User field.
 
-Default schema
+# Default schema
 
 If no schema is specified, the default schema is used:
 
@@ -93,7 +92,7 @@ storeserver@example.com, and dirserver@example.com, builds and runs
 the servers keyserver, storeserver, and dirserver (running as their
 respective users), and runs "upspin shell" as user@example.com.
 
-Generated data
+# Generated data
 
 A running Schema needs to store data on disk: config files, TLS certificates,
 and dirserver log data (if a dirserver of kind 'server' is selected).
@@ -118,7 +117,6 @@ An example schema for a resumable session:
 	    kind: server
 	- name: keyserver
 	domain: local.host
-
 */
 package upbox // import "upspin.io/upbox"
 
@@ -805,7 +803,7 @@ func waitReady(addr string) error {
 		},
 	}
 	req, _ := http.NewRequest("GET", url, nil)
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		_, err := rt.RoundTrip(req)
 		if err != nil {
 			time.Sleep(time.Second)

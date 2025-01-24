@@ -98,8 +98,10 @@ func FromFile(name string) (upspin.Config, error) {
 // the io.Reader, typically a configuration file.
 //
 // A configuration file should be of the format
-//   # lines that begin with a hash are ignored
-//   key = value
+//
+//	# lines that begin with a hash are ignored
+//	key = value
+//
 // where key may be one of username, keyserver, dirserver, storeserver,
 // packing, secrets, or tlscerts.
 //
@@ -137,7 +139,7 @@ func InitConfig(r io.Reader) (upspin.Config, error) {
 		storeserver: "",
 		cache:       "",
 	}
-	other := make(map[string]interface{})
+	other := make(map[string]any)
 
 	// If the provided reader is nil, try $HOME/upspin/config.
 	if r == nil {
@@ -231,8 +233,8 @@ func InitConfig(r io.Reader) (upspin.Config, error) {
 
 // valsFromYAML parses YAML from the given map and puts the values
 // into the provided map. Unrecognized keys generate an error.
-func valsFromYAML(vals map[string]string, other map[string]interface{}, data []byte) error {
-	newVals := map[string]interface{}{}
+func valsFromYAML(vals map[string]string, other map[string]any, data []byte) error {
+	newVals := map[string]any{}
 	if err := yaml.Unmarshal(data, newVals); err != nil {
 		return errors.E(errors.Invalid, errors.Errorf("parsing YAML file: %v", err))
 	}
@@ -252,7 +254,7 @@ func valsFromYAML(vals map[string]string, other map[string]interface{}, data []b
 
 // asString tries to convert a value back into its original string. This will
 // not always be possible but should be for all our expected use cases.
-func asString(v interface{}) (string, error) {
+func asString(v any) (string, error) {
 	switch vc := v.(type) {
 	case int, int32, int64, uint, uint32, uint64, float32, float64, bool:
 		return fmt.Sprintf("%v", vc), nil
@@ -491,12 +493,12 @@ func SetFlagValues(cfg upspin.Config, cmd string) error {
 	if flagYAML == "" {
 		return nil
 	}
-	cmdflags := make(map[interface{}]interface{})
+	cmdflags := make(map[any]any)
 	err := yaml.Unmarshal([]byte(flagYAML), cmdflags)
 	if err != nil {
 		return errors.E(op, errors.Invalid, errors.Errorf("bad cmdflags value: %v", err))
 	}
-	flags, ok := cmdflags[cmd].(map[interface{}]interface{})
+	flags, ok := cmdflags[cmd].(map[any]any)
 	if !ok {
 		return nil // Some flags present, but none for this command.
 	}

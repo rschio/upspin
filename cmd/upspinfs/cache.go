@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !windows
-// +build !windows
 
 package main // import "upspin.io/cmd/upspinfs"
 
@@ -387,7 +386,7 @@ func (cf *cachedFile) close() {
 
 // OnEviction is called whenever a file is evicted from the LRU.
 // This is called from lru.Add and cf.close, both with cf.c locked.
-func (cf *cachedFile) OnEviction(k interface{}) {
+func (cf *cachedFile) OnEviction(k any) {
 	cf.c.lruBytes -= cf.cachedSize
 	if err := os.Remove(cf.fname); err != nil {
 		log.Debug.Printf("%s", err)
@@ -412,10 +411,7 @@ func (cf *cachedFile) clone(size int64) error {
 	}
 	buf := make([]byte, 128*1024)
 	for at := int64(0); at < size; {
-		bsize := size - at
-		if bsize > int64(len(buf)) {
-			bsize = int64(len(buf))
-		}
+		bsize := min(size-at, int64(len(buf)))
 		rn, rerr := cf.file.ReadAt(buf[:bsize], at)
 		if rn > 0 {
 			wn, werr := file.WriteAt(buf[:rn], at)
@@ -478,10 +474,7 @@ func (cf *cachedFile) truncate(n *node, size int64) error {
 	for usize > n.attr.Size {
 		// Reinitialize the buf every round since writeAt changes it.
 		copy(buf, zeros)
-		toWrite := usize - n.attr.Size
-		if toWrite > uint64(len(buf)) {
-			toWrite = uint64(len(buf))
-		}
+		toWrite := min(usize-n.attr.Size, uint64(len(buf)))
 		m, err := cf.writeAt(buf[:toWrite], int64(n.attr.Size))
 		n.attr.Size += uint64(m)
 		if err != nil {

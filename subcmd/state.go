@@ -61,7 +61,7 @@ func (s *State) DefaultIO() {
 // from by the calling interpreter.
 // We don't use log (although the packages we call do) because the errors
 // are for regular people.
-func (s *State) Exitf(format string, args ...interface{}) {
+func (s *State) Exitf(format string, args ...any) {
 	format = fmt.Sprintf("upspin: %s: %s\n", s.Name, format)
 	fmt.Fprintf(s.Stderr, format, args...)
 	if s.Interactive {
@@ -82,7 +82,7 @@ func (s *State) ExitNow() {
 }
 
 // Failf logs the error and sets the exit code. It does not exit the program.
-func (s *State) Failf(format string, args ...interface{}) {
+func (s *State) Failf(format string, args ...any) {
 	format = fmt.Sprintf("upspin: %s: %s\n", s.Name, format)
 	fmt.Fprintf(s.Stderr, format, args...)
 	s.ExitCode = 1

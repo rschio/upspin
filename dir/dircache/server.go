@@ -318,7 +318,7 @@ func (s *server) Watch(name upspin.PathName, sequence int64, done <-chan struct{
 func (s *server) Endpoint() upspin.Endpoint { return s.authority }
 func (s *server) Close()                    {}
 
-func logf(format string, args ...interface{}) operation {
+func logf(format string, args ...any) operation {
 	s := fmt.Sprintf(format, args...)
 	log.Debug.Print("dir/dircache: " + s)
 	return operation(s)

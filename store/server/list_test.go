@@ -54,7 +54,7 @@ func TestList(t *testing.T) {
 	)
 
 	// Add some files.
-	for i := 0; i < nFiles; i++ {
+	for range nFiles {
 		_, err = store.Put(randomBytes(fileSize))
 		if err != nil {
 			t.Fatal(err)

@@ -144,7 +144,7 @@ func (w isWriter) IsWriter(u upspin.UserName) bool {
 
 type pageData struct {
 	Title    string
-	Content  interface{}
+	Content  any
 	FileName string
 }
 

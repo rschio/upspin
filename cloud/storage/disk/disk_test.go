@@ -54,7 +54,7 @@ func TestList(t *testing.T) {
 
 	// Add some files.
 	var testData = []byte("some file content")
-	for i := 0; i < nFiles; i++ {
+	for i := range nFiles {
 		err = store.Put(fmt.Sprintf("%x-test-%d", randomBytes(8), i), testData)
 		if err != nil {
 			t.Fatal(err)
@@ -63,7 +63,7 @@ func TestList(t *testing.T) {
 
 	// Test paginated list of populated store.
 	seen := make(map[upspin.Reference]bool)
-	for i := 0; i < pages; i++ {
+	for i := range pages {
 		refs, next, err = ls.List(next)
 		if err != nil {
 			t.Fatal(err)

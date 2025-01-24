@@ -194,7 +194,7 @@ func unpackEntryRandomly(ctx upspin.Config, store fakeStore, packer upspin.Packe
 		return err
 	}
 
-	for i := 0; i < 10000; i++ {
+	for range 10000 {
 		n := mRand.Intn(len(de.Blocks))
 		b, ok := bp.SeekBlock(n)
 		if !ok {

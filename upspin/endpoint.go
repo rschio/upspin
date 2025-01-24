@@ -79,14 +79,14 @@ func (ep *Endpoint) UnmarshalJSON(data []byte) error {
 
 // MarshalYAML implements yaml.Marshaler.
 // See https://godoc.org/gopkg.in/yaml.v2#Marshaler.
-func (ep Endpoint) MarshalYAML() (interface{}, error) {
+func (ep Endpoint) MarshalYAML() (any, error) {
 	s, err := ep.toString()
 	return s, err
 }
 
 // UnmarshalYAML implements yaml.Unmarshaler.
 // See https://godoc.org/gopkg.in/yaml.v2#Unmarshaler.
-func (ep *Endpoint) UnmarshalYAML(unmarshal func(interface{}) error) error {
+func (ep *Endpoint) UnmarshalYAML(unmarshal func(any) error) error {
 	var s string
 	if err := unmarshal(&s); err != nil {
 		return err

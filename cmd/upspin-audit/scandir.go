@@ -90,7 +90,7 @@ It should be run as a user that has full read access to the named roots.
 		done:     make(chan *upspin.DirEntry),
 	}
 
-	for i := 0; i < scanParallelism; i++ {
+	for range scanParallelism {
 		go sc.dirWorker()
 	}
 	go sc.bufferLoop()

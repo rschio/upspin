@@ -62,11 +62,11 @@ func (p Parsed) Elem(n int) string {
 		}
 		str = str[slash+1:]
 	}
-	slash := strings.IndexByte(str, '/')
-	if slash < 0 {
+	before, _, ok := strings.Cut(str, "/")
+	if !ok {
 		return str
 	}
-	return str[:slash]
+	return before
 }
 
 // NElem returns number of elements in the path.
@@ -94,11 +94,11 @@ func Parse(pathName upspin.PathName) (Parsed, error) {
 	name := string(pathName)
 	// Pull off the user name.
 	var userName string
-	slash := strings.IndexByte(name, '/')
-	if slash < 0 {
+	before, _, ok := strings.Cut(name, "/")
+	if !ok {
 		userName = name
 	} else {
-		userName = name[:slash]
+		userName = before
 	}
 	if _, _, _, err := user.Parse(upspin.UserName(userName)); err != nil {
 		// Bad user name.
@@ -154,7 +154,7 @@ func FirstPath(pathName upspin.PathName, n int) upspin.PathName {
 	str := string(Clean(pathName))
 	slash := strings.IndexByte(str, '/')
 	firstSlash := slash
-	for i := 0; i < n; i++ {
+	for range n {
 		nextSlash := strings.IndexByte(str[slash+1:], '/')
 		if nextSlash < 0 {
 			// End of string.

@@ -188,7 +188,7 @@ func TestCache(t *testing.T) {
 
 	// Check for consistency between cached and uncached.
 	loops := 200
-	for i := 0; i < loops; i++ {
+	for range loops {
 		try(t, unc, c, "a@a.com")
 		try(t, unc, c, "b@b.com")
 		try(t, unc, c, "c@c.com")
@@ -257,7 +257,7 @@ func (s *service) add(name string) {
 	u := &upspin.User{
 		Name: upspin.UserName(name),
 	}
-	for i := 0; i < 3; i++ {
+	for i := range 3 {
 		ep := upspin.Endpoint{
 			Transport: upspin.InProcess,
 			NetAddr:   upspin.NetAddr(fmt.Sprintf("%s%d", name, i)),

@@ -24,14 +24,14 @@ import (
 // handling boilerplate by tracking error state and skipping all actions
 // between where an error occurs and where it is checked.
 //
-// 	r := testenv.NewRunner()
-// 	r.AddUser(config)
-// 	r.As(username)
-// 	r.Put("user@host/foo", "content")
-// 	r.Get("user@host/foo")
-// 	if r.Failed() {
-// 		t.Fatal(r.Diag())
-// 	}
+//	r := testenv.NewRunner()
+//	r.AddUser(config)
+//	r.As(username)
+//	r.Put("user@host/foo", "content")
+//	r.Get("user@host/foo")
+//	if r.Failed() {
+//		t.Fatal(r.Diag())
+//	}
 type Runner struct {
 	// Entry holds the result of the most recent Put, DirLookup or
 	// MakeDirectory operation.
@@ -401,7 +401,7 @@ func (r *Runner) GetNEvents(n int) bool {
 		return false
 	}
 	r.Events = make([]upspin.Event, 0, n)
-	for i := 0; i < n; i++ {
+	for range n {
 		e := r.getNextEvent()
 		if e == nil {
 			return false

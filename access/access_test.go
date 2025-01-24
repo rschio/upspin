@@ -79,7 +79,7 @@ func TestParseEmpty(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for i := Read; i < numRights; i++ {
+	for i := range numRights {
 		match(t, a.list[i], nil)
 		match(t, a.List(i), nil)
 	}
@@ -93,7 +93,7 @@ func TestParseEmpty(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for i := Read; i < numRights; i++ {
+	for i := range numRights {
 		match(t, a.list[i], nil)
 	}
 }

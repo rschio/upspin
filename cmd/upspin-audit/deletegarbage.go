@@ -77,7 +77,7 @@ Misuse of this command may result in permanent data loss. Use with caution.
 			stop:   make(chan bool, numWorkers),
 		}
 		d.done.Add(numWorkers)
-		for i := 0; i < numWorkers; i++ {
+		for range numWorkers {
 			go d.worker()
 		}
 	loop:

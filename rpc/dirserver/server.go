@@ -183,7 +183,7 @@ func (s *server) WhichAccess(session rpc.Session, reqBytes []byte) (pb.Message, 
 	return op.entryError(dir.WhichAccess(upspin.PathName(req.Name)))
 }
 
-func logf(sess rpc.Session, format string, args ...interface{}) operation {
+func logf(sess rpc.Session, format string, args ...any) operation {
 	op := fmt.Sprintf("rpc/dirserver: %q: dir.", sess.User())
 	op += fmt.Sprintf(format, args...)
 	log.Debug.Print(op)
@@ -196,8 +196,8 @@ func (op operation) log(err error) {
 	log.Debug.Printf("%s failed: %s", op, err)
 }
 
-func (op operation) logf(format string, args ...interface{}) {
-	log.Debug.Printf("%s: "+format, append([]interface{}{op}, args...)...)
+func (op operation) logf(format string, args ...any) {
+	log.Debug.Printf("%s: "+format, append([]any{op}, args...)...)
 }
 
 // entryError performs the common operation of converting a directory entry

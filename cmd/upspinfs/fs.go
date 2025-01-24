@@ -3,7 +3,6 @@
 // license that can be found in the LICENSE file.
 
 //go:build !windows
-// +build !windows
 
 package main
 
@@ -1072,7 +1071,7 @@ func (f *upspinFS) isEnoent(uname upspin.PathName) bool {
 }
 
 // debug is used by the FUSE library to output error messages.
-func debug(msg interface{}) {
+func debug(msg any) {
 	log.Debug.Printf("FUSE %v", msg)
 }
 

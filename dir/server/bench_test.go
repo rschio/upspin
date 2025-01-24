@@ -190,7 +190,7 @@ func benchmarkWhichAccess(b *testing.B, cached bool, dir upspin.PathName, access
 	s.access = cache.NewLRU(1)
 	s.defaultAccess = cache.NewLRU(1)
 	putAccessOrGroupFile(b, s, cfg, dir+"/Access", "*:"+userName)
-	for i := 0; i < accessDistance; i++ {
+	for range accessDistance {
 		dir = dir + "/" + mkName()
 		makeDirectory(s, dir)
 	}

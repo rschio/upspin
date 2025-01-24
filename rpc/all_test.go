@@ -243,7 +243,7 @@ func startClient(port string, user upspin.UserName) {
 
 	// Try a few times because the server may not be up yet.
 	var authClient Client
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		authClient, err = NewClient(cfg, upspin.NetAddr("localhost:"+port), Secure, upspin.Endpoint{})
 		if err == nil {
 			break

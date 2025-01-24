@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+//go:build darwin || dragonfly || freebsd || linux || nacl || netbsd || openbsd || solaris
 // +build darwin dragonfly freebsd linux nacl netbsd openbsd solaris
 
 package main
@@ -49,11 +50,11 @@ func TestFindUpspinBinaries(t *testing.T) {
 	}
 
 	defer os.Setenv("PATH", os.Getenv("PATH"))
-	var newPath string
+	var newPath strings.Builder
 	for k, _ := range paths {
-		newPath += k + string(filepath.ListSeparator)
+		newPath.WriteString(k + string(filepath.ListSeparator))
 	}
-	err = os.Setenv("PATH", newPath)
+	err = os.Setenv("PATH", newPath.String())
 	if err != nil {
 		t.Fatalf("could not set PATH: %v", err)
 	}

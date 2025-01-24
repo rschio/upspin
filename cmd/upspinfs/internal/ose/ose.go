@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
+//go:build !windows
 // +build !windows
 
 /*
@@ -218,10 +219,7 @@ func (file *File) WriteAt(b []byte, off int64) (int, error) {
 		// This WriteAt implicitly extends the file. Fill the hole.
 		state.Lock()
 		for off > file.size {
-			m := off - file.size
-			if m > 1024*1024 {
-				m = 1024 * 1024
-			}
+			m := min(off-file.size, 1024*1024)
 			hole := make([]byte, m)
 			file.xor(hole, file.size)
 			n, err := file.f.WriteAt(hole, file.size)
@@ -284,7 +282,7 @@ func (file *File) xor(b []byte, off int64) {
 // A type for LRU to call when evicting an entry.
 type evictable bool
 
-func (e evictable) OnEviction(key interface{}) {
+func (e evictable) OnEviction(key any) {
 	// TODO(p): figure out where we might log errors.
 	os.Remove(key.(string))
 }

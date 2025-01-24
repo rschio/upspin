@@ -214,7 +214,7 @@ func init() {
 	bind.RegisterStoreServer(transport, r)
 }
 
-func (r *remote) opf(method string, format string, args ...interface{}) *operation {
+func (r *remote) opf(method string, format string, args ...any) *operation {
 	addr := r.cfg.endpoint.NetAddr
 	s := fmt.Sprintf("store/remote(%q).%s", addr, method)
 	op := &operation{errors.Op(s), fmt.Sprintf(format, args...)}
@@ -231,7 +231,7 @@ func (op *operation) String() string {
 	return fmt.Sprintf("%s(%s)", op.op, op.args)
 }
 
-func (op *operation) error(args ...interface{}) error {
+func (op *operation) error(args ...any) error {
 	if len(args) == 0 {
 		panic("error called with zero args")
 	}
@@ -244,5 +244,5 @@ func (op *operation) error(args ...interface{}) error {
 		}
 	}
 	log.Debug.Printf("%v error: %v", op, errors.E(args...))
-	return errors.E(append([]interface{}{op.op}, args...)...)
+	return errors.E(append([]any{op.op}, args...)...)
 }

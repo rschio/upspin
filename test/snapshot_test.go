@@ -70,7 +70,7 @@ func testSnapshot(t *testing.T, r *testenv.Runner) {
 	// Use repeated Globs to find the snapshot; we can't use Watch because
 	// it is not supported for snapshots. See issue #536.
 	var snapshot upspin.PathName
-	for i := 0; i < 100; i++ {
+	for range 100 {
 		r.Glob(snapPattern)
 		err := r.Err()
 		if err == nil && len(r.Entries) > 0 {

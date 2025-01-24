@@ -118,7 +118,7 @@ func packdataLen() int {
 
 func setupTestConfig(t *testing.T) upspin.Config {
 	// Create some test locations.
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		loc := upspin.Location{
 			Endpoint:  inProcess,
 			Reference: upspin.Reference("ref" + strconv.Itoa(i)),

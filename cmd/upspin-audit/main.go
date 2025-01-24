@@ -311,8 +311,8 @@ func filenameToFileInfo(file string, prefixes ...string) (fi fileInfo, err error
 	// Check and trim prefix.
 	ok := false
 	for _, p := range prefixes {
-		if strings.HasPrefix(s, p) {
-			s = strings.TrimPrefix(s, p)
+		if after, ok0 := strings.CutPrefix(s, p); ok0 {
+			s = after
 			ok = true
 			break
 		}

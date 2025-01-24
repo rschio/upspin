@@ -127,6 +127,7 @@ func (k Kind) String() string {
 // only the last one is recorded.
 //
 // The types are:
+//
 //	upspin.PathName
 //		The Upspin path name of the item being accessed.
 //	upspin.UserName
@@ -150,8 +151,7 @@ func (k Kind) String() string {
 //
 // If Kind is not specified or Other, we set it to the Kind of
 // the underlying error.
-//
-func E(args ...interface{}) error {
+func E(args ...any) error {
 	if len(args) == 0 {
 		panic("call to errors.E with no arguments")
 	}
@@ -295,7 +295,7 @@ func (e *errorString) Error() string {
 
 // Errorf is equivalent to fmt.Errorf, but allows clients to import only this
 // package for all error handling.
-func Errorf(format string, args ...interface{}) error {
+func Errorf(format string, args ...any) error {
 	return &errorString{fmt.Sprintf(format, args...)}
 }
 
@@ -445,7 +445,9 @@ func getBytes(b []byte) (data, remaining []byte) {
 // the first are ignored.
 //
 // For example,
+//
 //	Match(errors.E(upspin.UserName("joe@schmoe.com"), errors.Permission), err)
+//
 // tests whether err is an Error with Kind=Permission and User=joe@schmoe.com.
 func Match(err1, err2 error) bool {
 	e1, ok := err1.(*Error)

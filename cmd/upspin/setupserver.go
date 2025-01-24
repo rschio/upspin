@@ -98,7 +98,7 @@ The calling user must be the same one that ran 'upspin setupdomain'.
 	// Create Writers file.
 	var buf bytes.Buffer
 	fmt.Fprintf(&buf, "%s\n%s\n", s.Config.UserName(), cfg.User)
-	for _, user := range strings.Split(*writers, ",") {
+	for user := range strings.SplitSeq(*writers, ",") {
 		user = strings.TrimSpace(user)
 		if user == "" {
 			continue

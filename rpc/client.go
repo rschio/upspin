@@ -208,7 +208,7 @@ func (c *httpClient) Invoke(method string, req, resp pb.Message, stream Response
 	var httpResp *http.Response
 	var err error
 	var needServerAuth bool
-	for i := 0; i < 2; i++ {
+	for range 2 {
 		httpResp, needServerAuth, err = c.makeAuthenticatedRequest(op, method, req)
 		if err != nil {
 			return err

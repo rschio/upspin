@@ -144,7 +144,7 @@ func TestConcurrent(t *testing.T) {
 		}
 	}
 	write := func() error {
-		for i := 0; i < numEntries; i++ {
+		for range numEntries {
 			e := entry
 			e.Entry.Sequence = rand.Int63n(100)
 			e.Entry.Time = upspin.Now()
@@ -159,7 +159,7 @@ func TestConcurrent(t *testing.T) {
 			}
 			numBlocks := rand.Intn(20)
 			var offs int64
-			for b := 0; b < numBlocks; b++ {
+			for range numBlocks {
 				packSize := rand.Intn(3000)
 				packdata := make([]byte, packSize)
 				_, err := rand.Read(packdata)
@@ -210,13 +210,13 @@ func TestConcurrent(t *testing.T) {
 	}
 
 	errc := make(chan error, numWriters+numReaders)
-	for i := 0; i < numWriters; i++ {
+	for range numWriters {
 		go func() { errc <- write() }()
 	}
-	for i := 0; i < numReaders; i++ {
+	for range numReaders {
 		go func() { errc <- read() }()
 	}
-	for i := 0; i < numWriters+numReaders; i++ {
+	for range numWriters + numReaders {
 		if err := <-errc; err != nil {
 			close(abort)
 			t.Fatal(err)
@@ -234,7 +234,7 @@ func TestAppendRead(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		le := newEntry(upspin.PathName(fmt.Sprintf("foo@bar.com/hello%d", i)), i+1)
 		err := user.Append(le)
 		if err != nil {
@@ -252,7 +252,7 @@ func TestAppendRead(t *testing.T) {
 	}
 	var entries []Entry
 	offset := int64(0)
-	for i := 0; i < 11; i++ { // Tries to go past EOF.
+	for range 11 { // Tries to go past EOF.
 		entry, next, err := lrd.ReadAt(offset)
 		if err != nil {
 			t.Fatal(err)
@@ -341,7 +341,7 @@ func TestWhichLogFile(t *testing.T) {
 	// Fake a list of files and offsets.
 	var user User
 
-	for i := 0; i < numLogs; i++ {
+	for i := range numLogs {
 		lf := &logFile{
 			index:   len(user.files),
 			version: version,
@@ -350,7 +350,7 @@ func TestWhichLogFile(t *testing.T) {
 		user.files = append(user.files, lf)
 	}
 
-	for offset := 0; offset < numLogs*size; offset++ {
+	for offset := range numLogs * size {
 		f := user.whichLogFile(int64(offset))
 		if f.index != offset/size { // Integer division gets the boundary right.
 			t.Fatalf("got log %d; expected %d", f.index, offset/size)
@@ -456,7 +456,7 @@ func TestRotateLogAndTruncate(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for i := 0; i < 10; i++ {
+	for range 10 {
 		entry := newEntry(upspin.PathName(user.name+"/testing-testing"), 1)
 		err := user.Append(entry)
 		if err != nil {
@@ -764,7 +764,7 @@ func TestOffsetOf(t *testing.T) {
 		}
 		numBlocks := rand.Intn(20)
 		var offs int64
-		for b := 0; b < numBlocks; b++ {
+		for range numBlocks {
 			packSize := rand.Intn(3000)
 			packdata := make([]byte, packSize)
 			_, err := rand.Read(packdata)
@@ -872,7 +872,7 @@ func TestVersion0Logs(t *testing.T) {
 	name := []upspin.PathName{"dir", "dir/file", "file", "file", "dir/file", "dir/file", "dir/file"}
 	op := []Operation{Put, Put, Put, Delete, Delete, Put, Put}
 	offset := int64(0)
-	for i := 0; i < 100; i++ {
+	for i := range 100 {
 		entry, next, err := r.ReadAt(offset)
 		if err != nil {
 			log.Fatal(err)

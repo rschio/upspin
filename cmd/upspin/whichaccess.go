@@ -41,7 +41,7 @@ contain special characters. (Leading @ signs are always expanded.)
 
 func (s *State) whichAccessFollowLinks(name upspin.PathName) (*upspin.DirEntry, error) {
 	var prevEntry *upspin.DirEntry
-	for loop := 0; loop < upspin.MaxLinkHops; loop++ {
+	for range upspin.MaxLinkHops {
 		entry, err := s.DirServer(name).WhichAccess(name)
 		if err == upspin.ErrFollowLink {
 			name = entry.Link

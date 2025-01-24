@@ -89,7 +89,7 @@ func (pd *packdata) Unmarshal(b []byte) error {
 		return errors.Errorf("implausible number of wrapped keys: %d\n", nwrap64)
 	}
 	pd.wrap = make([]wrappedKey, nwrap)
-	for i := 0; i < nwrap; i++ {
+	for i := range nwrap {
 		var w wrappedKey
 		w.keyHash = make([]byte, sha256.Size)
 		n += packutil.GetBytes(&w.keyHash, b[n:])

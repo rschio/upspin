@@ -340,7 +340,7 @@ func testWatchFile(t *testing.T, r *testenv.Runner) {
 	}
 
 	// Do it all twice to check it works after deletion.
-	for i := 0; i < 2; i++ {
+	for range 2 {
 		// Create file. It doesn't exist yet. Should see event.
 		r.Put(file, "something")
 		r.GetNEvents(1)

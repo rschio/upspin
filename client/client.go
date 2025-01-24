@@ -257,10 +257,7 @@ func (c *Client) pack(entry *upspin.DirEntry, data []byte, packer upspin.Packer,
 		return err
 	}
 	for len(data) > 0 {
-		n := len(data)
-		if n > flags.BlockSize {
-			n = flags.BlockSize
-		}
+		n := min(len(data), flags.BlockSize)
 		ss := s.StartSpan("bp.pack")
 		cipher, err := bp.Pack(data[:n])
 		ss.End()
@@ -520,7 +517,7 @@ func (c *Client) lookup(op errors.Op, entry *upspin.DirEntry, fn lookupFn, follo
 	originalName := entry.Name
 	var prevEntry *upspin.DirEntry
 	copied := false // Do we need to allocate a new entry to modify its name?
-	for loop := 0; loop < upspin.MaxLinkHops; loop++ {
+	for range upspin.MaxLinkHops {
 		parsed, err := path.Parse(entry.Name)
 		if err != nil {
 			return nil, nil, errors.E(op, err)
@@ -769,7 +766,7 @@ func (c *Client) SetTimeSequenced(name upspin.PathName, seq int64, t upspin.Time
 
 	// Record directory entry.
 	entry.Sequence = seq
-	e , _, err := c.lookup(op, entry, putLookupFn, doNotFollowFinalLink, s)
+	e, _, err := c.lookup(op, entry, putLookupFn, doNotFollowFinalLink, s)
 	if err != nil {
 		return nil, errors.E(op, err)
 	}

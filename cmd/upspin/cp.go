@@ -85,7 +85,7 @@ type copyState struct {
 	verbose   bool
 }
 
-func (c *copyState) logf(format string, args ...interface{}) {
+func (c *copyState) logf(format string, args ...any) {
 	if c.verbose {
 		log.Printf(format, args...)
 	}

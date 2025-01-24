@@ -67,7 +67,7 @@ func (l *loggerImpl) put(now time.Time, kind string, actor upspin.UserName, u *u
 		return err
 	}
 
-	record := []byte(fmt.Sprintf("%v: %s by %q: %s\n", now.In(time.UTC), kind, actor, content))
+	record := fmt.Appendf(nil, "%v: %s by %q: %s\n", now.In(time.UTC), kind, actor, content)
 
 	h := sha256.New()
 	h.Write([]byte(record))

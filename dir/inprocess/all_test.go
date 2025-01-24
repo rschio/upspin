@@ -209,7 +209,7 @@ func TestPutHundredTopLevelFilesUsingDirectory(t *testing.T) {
 	user := config.UserName()
 	// Create a hundred files.
 	locs := make([]upspin.Location, nFile)
-	for i := 0; i < nFile; i++ {
+	for i := range nFile {
 		text := "X" + strings.Repeat(fmt.Sprint(i), i) // Need a non-empty file so we have a Location.
 		fileName := upspin.PathName(fmt.Sprintf("%s/file.%d", user, i))
 		entry := storeData(t, config, []byte(text), fileName)
@@ -220,7 +220,7 @@ func TestPutHundredTopLevelFilesUsingDirectory(t *testing.T) {
 		locs[i] = entry.Blocks[0].Location
 	}
 	// Read them all back in funny order.
-	for i := 0; i < nFile; i++ {
+	for i := range nFile {
 		j := 7 * i % nFile
 		text := "X" + strings.Repeat(fmt.Sprint(j), j)
 		fileName := upspin.PathName(fmt.Sprintf("%s/file.%d", user, j))
@@ -245,7 +245,7 @@ func TestGetHundredTopLevelFilesUsingDirectory(t *testing.T) {
 	user := config.UserName()
 	// Create a hundred files.
 	href := make([]upspin.Location, nFile)
-	for i := 0; i < nFile; i++ {
+	for i := range nFile {
 		text := "Y" + strings.Repeat(fmt.Sprint(i), i) // Need a non-empty file so we have a Location.
 		fileName := upspin.PathName(fmt.Sprintf("%s/file.%d", user, i))
 		entry := storeData(t, config, []byte(text), fileName)
@@ -256,7 +256,7 @@ func TestGetHundredTopLevelFilesUsingDirectory(t *testing.T) {
 		href[i] = entry.Blocks[0].Location
 	}
 	// Get them all back in funny order.
-	for i := 0; i < nFile; i++ {
+	for i := range nFile {
 		j := 7 * i % nFile
 		text := "Y" + strings.Repeat(fmt.Sprint(j), j)
 		fileName := upspin.PathName(fmt.Sprintf("%s/file.%d", user, j))
@@ -479,7 +479,7 @@ func TestSequencing(t *testing.T) {
 	fileName := upspin.PathName(user + "/file")
 	// Validate sequence increases after write.
 	seq := int64(upspin.SeqBase)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		// Create a file.
 		text := fmt.Sprintln("version", i)
 		entry := storeData(t, config, []byte(text), fileName)
@@ -546,7 +546,7 @@ func TestSequenceToRoot(t *testing.T) {
 	dirName := upspin.PathName(user)
 	var seq int64
 	var dir3Name upspin.PathName // Path to .../dir3.
-	for i := 0; i < 5; i++ {
+	for i := range 5 {
 		dirName = path.Join(dirName, fmt.Sprintf("dir%d", i))
 		_, err := makeDirectory(dirServer, dirName)
 		if err != nil {
@@ -622,7 +622,7 @@ func TestRootDirectorySequencing(t *testing.T) {
 	fileName := upspin.PathName(user + "/file")
 	// Validate sequence increases after write.
 	seq := int64(-1)
-	for i := 0; i < 10; i++ {
+	for i := range 10 {
 		// Create a file.
 		text := fmt.Sprintln("version", i)
 		entry := storeData(t, config, []byte(text), fileName)

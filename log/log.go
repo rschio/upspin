@@ -18,19 +18,19 @@ import (
 // Logger is the interface for logging messages.
 type Logger interface {
 	// Printf writes a formated message to the log.
-	Printf(format string, v ...interface{})
+	Printf(format string, v ...any)
 
 	// Print writes a message to the log.
-	Print(v ...interface{})
+	Print(v ...any)
 
 	// Println writes a line to the log.
-	Println(v ...interface{})
+	Println(v ...any)
 
 	// Fatal writes a message to the log and aborts.
-	Fatal(v ...interface{})
+	Fatal(v ...any)
 
 	// Fatalf writes a formated message to the log and aborts.
-	Fatalf(format string, v ...interface{})
+	Fatalf(format string, v ...any)
 }
 
 // Level represents the level of logging.
@@ -145,7 +145,7 @@ type logger struct {
 var _ Logger = (*logger)(nil)
 
 // Printf writes a formatted message to the log.
-func (l *logger) Printf(format string, v ...interface{}) {
+func (l *logger) Printf(format string, v ...any) {
 	g := globals()
 
 	if l.level < g.currentLevel {
@@ -160,7 +160,7 @@ func (l *logger) Printf(format string, v ...interface{}) {
 }
 
 // Print writes a message to the log.
-func (l *logger) Print(v ...interface{}) {
+func (l *logger) Print(v ...any) {
 	g := globals()
 
 	if l.level < g.currentLevel {
@@ -175,7 +175,7 @@ func (l *logger) Print(v ...interface{}) {
 }
 
 // Println writes a line to the log.
-func (l *logger) Println(v ...interface{}) {
+func (l *logger) Println(v ...any) {
 	g := globals()
 
 	if l.level < g.currentLevel {
@@ -190,7 +190,7 @@ func (l *logger) Println(v ...interface{}) {
 }
 
 // Fatal writes a message to the log and aborts, regardless of the current log level.
-func (l *logger) Fatal(v ...interface{}) {
+func (l *logger) Fatal(v ...any) {
 	g := globals()
 
 	if g.external != nil {
@@ -208,7 +208,7 @@ func (l *logger) Fatal(v ...interface{}) {
 
 // Fatalf writes a formatted message to the log and aborts, regardless of the
 // current log level.
-func (l *logger) Fatalf(format string, v ...interface{}) {
+func (l *logger) Fatalf(format string, v ...any) {
 	g := globals()
 
 	if g.external != nil {
@@ -293,27 +293,27 @@ func At(level string) bool {
 }
 
 // Printf writes a formatted message to the log.
-func Printf(format string, v ...interface{}) {
+func Printf(format string, v ...any) {
 	Info.Printf(format, v...)
 }
 
 // Print writes a message to the log.
-func Print(v ...interface{}) {
+func Print(v ...any) {
 	Info.Print(v...)
 }
 
 // Println writes a line to the log.
-func Println(v ...interface{}) {
+func Println(v ...any) {
 	Info.Println(v...)
 }
 
 // Fatal writes a message to the log and aborts.
-func Fatal(v ...interface{}) {
+func Fatal(v ...any) {
 	Info.Fatal(v...)
 }
 
 // Fatalf writes a formatted message to the log and aborts.
-func Fatalf(format string, v ...interface{}) {
+func Fatalf(format string, v ...any) {
 	Info.Fatalf(format, v...)
 }
 

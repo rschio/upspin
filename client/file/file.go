@@ -239,10 +239,7 @@ func (f *File) writeAt(op errors.Op, b []byte, off int64) (n int, err error) {
 	if end > int64(cap(f.data)) {
 		// Grow the capacity of f.data but keep length the same.
 		// Be careful not to ask for more than an int's worth of length.
-		nLen := end * 3 / 2
-		if nLen > maxInt {
-			nLen = maxInt
-		}
+		nLen := min(end*3/2, maxInt)
 		ndata := make([]byte, len(f.data), nLen)
 		copy(ndata, f.data)
 		f.data = ndata

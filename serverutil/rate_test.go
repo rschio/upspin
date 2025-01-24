@@ -66,7 +66,7 @@ func TestRateLimiter(t *testing.T) {
 	}
 
 	// Test purging of old visitors.
-	for i := 0; i < rateMaxVisitors+1; i++ {
+	for i := range rateMaxVisitors + 1 {
 		now = now.Add(time.Nanosecond)
 		r.pass(now, fmt.Sprint(i))
 	}

@@ -206,7 +206,7 @@ func TestParseDomain(t *testing.T) {
 }
 
 func TestASCII(t *testing.T) {
-	for i := rune(0); i < 0x80; i++ {
+	for i := range rune(0x80) {
 		name := fmt.Sprintf("a%ca@here.com", i)
 		_, _, _, err := Parse(upspin.UserName(name))
 		ok := okASCII(i)

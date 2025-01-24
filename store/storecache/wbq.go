@@ -121,7 +121,7 @@ func newWritebackQueue(sc *storeCache) *writebackQueue {
 	go wbq.scheduler()
 
 	// Start writers.
-	for i := 0; i < writers; i++ {
+	for i := range writers {
 		go wbq.writer(i)
 	}
 

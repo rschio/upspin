@@ -1,6 +1,6 @@
 module upspin.io
 
-go 1.20
+go 1.27.0
 
 require (
 	github.com/NYTimes/gziphandler v1.1.1

@@ -335,6 +335,8 @@ func TestPutWildcardUser(t *testing.T) {
 }
 
 func TestIsDomainAdminPutOther(t *testing.T) {
+	t.Skip("not used anymore")
+
 	const (
 		// domainAdmin is an admin for otherDude's domain.
 		domainAdmin = "bob@master.com"

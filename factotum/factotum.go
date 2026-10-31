@@ -241,6 +241,9 @@ func EncapsulateKey(pub upspin.PublicKey, info, dkey []byte) ([]byte, []byte, er
 func (f factotum) DecapsulateKey(keyHash, info, ciphertext []byte) (dkey []byte, err error) {
 	const op errors.Op = "factotum.DecapsulateKey"
 
+	if len(keyHash) != sha256.Size {
+		return nil, errors.E(op, "invalid keyHash size")
+	}
 	k, ok := f.keys[keyHashArray(keyHash)]
 	if !ok {
 		return nil, errors.E(op, "key does not exist")
@@ -262,13 +265,12 @@ func (f factotum) DecapsulateKey(keyHash, info, ciphertext []byte) (dkey []byte,
 func (f factotum) HKDF(salt, info, out []byte) error {
 	const op errors.Op = "factotum.HKDF"
 
-	const keyLen = 16
-	if len(out) < keyLen {
+	if len(out) < 16 {
 		return errors.E(op, errors.Invalid, "not enough space in out slice")
 	}
 
 	secret := f.keys[f.current].mlkemKeyPair.Bytes()
-	hkdf, err := hkdf.Key(sha256.New, secret, salt, string(info), keyLen)
+	hkdf, err := hkdf.Key(sha256.New, secret, salt, string(info), len(out))
 	if err != nil {
 		return errors.E(op, err)
 	}

@@ -277,13 +277,25 @@ func (c *httpClient) Invoke(method string, req, resp pb.Message, stream Response
 	return nil
 }
 
+var bufPool = sync.Pool{
+	New: func() any {
+		return new(bytes.Buffer)
+	},
+}
+
 func readResponse(op errors.Op, body io.ReadCloser, resp pb.Message) error {
-	respBytes, err := io.ReadAll(body)
+	// This is a hot path. Use the pool with io.Copy instead of io.ReadAll
+	// to avoid big allocations.
+	buf := bufPool.Get().(*bytes.Buffer)
+	buf.Reset()
+	defer bufPool.Put(buf)
+
+	_, err := io.Copy(buf, body)
 	body.Close()
 	if err != nil {
 		return errors.E(op, errors.IO, err)
 	}
-	if err := pb.Unmarshal(respBytes, resp); err != nil {
+	if err := pb.Unmarshal(buf.Bytes(), resp); err != nil {
 		return errors.E(op, errors.Invalid, err)
 	}
 	return nil

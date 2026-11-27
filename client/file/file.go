@@ -158,7 +158,7 @@ func (f *File) readAt(op errors.Op, dst []byte, off int64) (n int, err error) {
 	bIdx := begin
 	for clear, err := range f.unpack.Slice(begin, end) {
 		if err != nil {
-			return 0, errors.E(op, errors.IO, f.name, err)
+			return n, errors.E(op, errors.IO, f.name, err)
 		}
 		f.lastBlockIndex = bIdx
 		f.lastBlockBytes = clear
